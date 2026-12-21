@@ -4,20 +4,25 @@
 
 # 一个基于C++11的高性能运营级流媒体服务框架
 
-> **关于本 Fork（AirAI-Lab 维护）**
->
-> - **上游基线**：[ZLMediaKit/ZLMediaKit](https://github.com/ZLMediaKit/ZLMediaKit) commit
->   `5f11d3b3bf481339a105128fcee118cc3e59288b`（Limit RTP/JPEG reassembly to prevent
->   unbounded memory growth，#4764）；本仓分支名 `release/2026.06.14-5f11d3b` 自带基线编码。
-> - **用途**：作为空地协同巡检平台的流媒体服务（直播通道/视频墙/录像回放），
->   以锁定基线构建并发布 GHCR 镜像。
-> - **定制范围**：相对上游**零源码改动**——仅 `.github/workflows/` 下 12 个文件
->   （禁用上游平台 CI 11 个、docker.yml 调整为锁定发布流）。
-> - **许可**：遵循上游 MIT 许可证（LICENSE 原样保留）。
-> - **升级路径**：更换上游基线 commit → 重建镜像 → 回归直播链路验证；
->   不直接跟踪上游默认分支。
->
-> 以下为上游项目说明原文。
+## 关于本仓库（About this fork）
+
+本仓库是 [ZLMediaKit](https://github.com/ZLMediaKit/ZLMediaKit) 的**发布镜像（fork）**，为本项目流媒体服务（RTMP/HTTP-FLV/WebRTC 网关）提供锁定版本构建。
+
+| 项 | 值 |
+|---|---|
+| 上游基线 | `5f11d3b3`（上游 master 锁定 commit） |
+| 发布分支 | `release/2026.06.14-5f11d3b` |
+| 本地定制 | **仅 `.github/workflows`（12 文件）**：禁用上游 11 个平台 CI 工作流 + 锁定 `docker.yml` 为唯一 GHCR 发布流 |
+| 源码改动 | **无**（零业务代码变更） |
+| 许可证 | 上游 MIT（`LICENSE` 原样保留） |
+
+**升级纪律**：升级上游 = 切新基线分支（`release/<日期>-<新commit>`）并重走发布验收门（`robot_platform/docs/release/v1.0.0-release-plan.md` §1.1）；**禁止直接同步上游 master**。
+
+感谢 ZLMediaKit 上游项目（[贡献者](https://github.com/ZLMediaKit/ZLMediaKit/graphs/contributors)）的卓越工作。
+
+---
+
+以下为上游项目说明原文。
 
 [![](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/ZLMediaKit/ZLMediaKit/blob/master/LICENSE)
 [![](https://img.shields.io/badge/language-c++-red.svg)](https://en.cppreference.com/)
