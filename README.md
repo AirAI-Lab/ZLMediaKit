@@ -4,6 +4,21 @@
 
 # 一个基于C++11的高性能运营级流媒体服务框架
 
+> **关于本 Fork（AirAI-Lab 维护）**
+>
+> - **上游基线**：[ZLMediaKit/ZLMediaKit](https://github.com/ZLMediaKit/ZLMediaKit) commit
+>   `5f11d3b3bf481339a105128fcee118cc3e59288b`（Limit RTP/JPEG reassembly to prevent
+>   unbounded memory growth，#4764）；本仓分支名 `release/2026.06.14-5f11d3b` 自带基线编码。
+> - **用途**：作为空地协同巡检平台的流媒体服务（直播通道/视频墙/录像回放），
+>   以锁定基线构建并发布 GHCR 镜像。
+> - **定制范围**：相对上游**零源码改动**——仅 `.github/workflows/` 下 12 个文件
+>   （禁用上游平台 CI 11 个、docker.yml 调整为锁定发布流）。
+> - **许可**：遵循上游 MIT 许可证（LICENSE 原样保留）。
+> - **升级路径**：更换上游基线 commit → 重建镜像 → 回归直播链路验证；
+>   不直接跟踪上游默认分支。
+>
+> 以下为上游项目说明原文。
+
 [![](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/ZLMediaKit/ZLMediaKit/blob/master/LICENSE)
 [![](https://img.shields.io/badge/language-c++-red.svg)](https://en.cppreference.com/)
 [![](https://img.shields.io/badge/platform-linux%20|%20macos%20|%20windows-blue.svg)](https://github.com/ZLMediaKit/ZLMediaKit)
