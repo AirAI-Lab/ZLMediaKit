@@ -16,6 +16,8 @@
 | 源码改动 | **无**（零业务代码变更） |
 | 许可证 | 上游 MIT（`LICENSE` 原样保留） |
 
+本仓库由 AirAI-Lab 维护。构建与交付：镜像经 GitHub Actions 的 `docker.yml`（唯一启用的发布工作流）构建并发布到 GHCR（`ghcr.io/airai-lab/zlmediakit`）；不单独发布安装包，随空间智能平台与机器狗载体平台的部署交付。版本对齐：软件版本 1.0.3（随空地协同系统批次打标签，非上游版本号；详见 `CHANGELOG.md`）。支持口径：随上述平台交付，不单独提供支持。定制内容以基线标记之后的提交为准（逐条一句话清单见 `NOTICE.md`）。
+
 **升级纪律**：升级上游 = 切新基线分支（`release/<日期>-<新commit>`）并重走发布验收门（`robot_platform/docs/release/v1.0.0-release-plan.md` §1.1）；**禁止直接同步上游 master**。
 
 感谢 ZLMediaKit 上游项目（[贡献者](https://github.com/ZLMediaKit/ZLMediaKit/graphs/contributors)）的卓越工作。
