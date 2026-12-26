@@ -25,8 +25,8 @@ jobs:
       - name: 检出被检仓库
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
-          # 合并请求模式需要完整历史以读取相对基线差异；表达式中 0 为假值，不能写成「条件 && 0 || 1」
-          fetch-depth: ${{ github.event_name != 'pull_request' && 1 || 0 }}
+          # 上游定制分支需要完整历史以定位上游基线提交；合并请求模式需要相对基线差异
+          fetch-depth: 0
           path: target
           persist-credentials: false
 
