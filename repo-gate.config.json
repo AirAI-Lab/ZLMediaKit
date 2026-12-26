@@ -1,5 +1,8 @@
 {
   "repoType": "upstream-fork",
+  "upstreamFork": {
+    "baseline": "5f11d3b3bf481339a105128fcee118cc3e59288b"
+  },
   "terminology": {
     "allow": [
       { "path": "README_en.md", "reason": "上游英文 README 原文不改写", "until": "v1.1.1" },
