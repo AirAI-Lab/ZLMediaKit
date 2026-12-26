@@ -1,0 +1,68 @@
+name: 仓库门禁
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: 检出门禁工具
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: AirAI-Lab/robot_platform
+          ref: a260d2f20d42e0340b894a0dd8018f8da7bda0d4
+          ssh-key: ${{ secrets.GATE_DEPLOY_KEY }}
+          path: gate
+          persist-credentials: false
+
+      - name: 检出被检仓库
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          # 合并请求模式需要完整历史以读取相对基线差异；表达式中 0 为假值，不能写成「条件 && 0 || 1」
+          fetch-depth: ${{ github.event_name != 'pull_request' && 1 || 0 }}
+          path: target
+          persist-credentials: false
+
+      - name: 安装 Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+
+      - name: 安装门禁依赖
+        working-directory: gate
+        run: npm ci --ignore-scripts
+
+      - name: 运行仓库门禁
+        continue-on-error: true
+        working-directory: gate
+        env:
+          BASE_REF: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || '' }}
+        run: |
+          ARGS=(--root ../target --terminology docs/TERMINOLOGY-AND-NAMING.md --json "$RUNNER_TEMP/repo-gate.json")
+          if [ -n "$BASE_REF" ]; then
+            ARGS+=(--base "$BASE_REF")
+          fi
+          node node_modules/tsx/dist/cli.mjs tools/repo-gate/src/gate.ts "${ARGS[@]}"
+
+      - name: 汇总门禁报告
+        if: always()
+        run: |
+          test -f "$RUNNER_TEMP/repo-gate.json"
+          jq -r '.checks[] | "[\(.status)] \(.title): \(.findings | length) 处"' "$RUNNER_TEMP/repo-gate.json"
+          jq -r '"结论: " + (if .ok then "通过" else "未通过" end)' "$RUNNER_TEMP/repo-gate.json"
+
+      - name: 上传门禁报告
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: repository-gate-report
+          path: ${{ runner.temp }}/repo-gate.json
+          if-no-files-found: error
+          retention-days: 14

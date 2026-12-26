@@ -1,0 +1,43 @@
+{
+  "repoType": "upstream-fork",
+  "terminology": {
+    "allow": [
+      { "path": "README_en.md", "reason": "上游英文 README 原文不改写", "until": "v1.1.1" },
+      { "path": "www/", "reason": "上游网站资产不改写", "until": "v1.1.1" },
+      { "path": "src/", "reason": "上游源码零改动", "until": "v1.1.1" },
+      { "path": "api/", "reason": "上游 API 文档不改写", "until": "v1.1.1" },
+      { "path": "tests/", "reason": "上游测试文件不改写", "until": "v1.1.1" }
+    ]
+  },
+  "docsSkeleton": {
+    "exempt": [
+      { "path": "LICENSE", "reason": "上游 MIT 许可证原文保留", "until": "v1.1.1" },
+      { "path": "CHANGELOG.md", "reason": "fork 变更记录非标准产品变更日志", "until": "v1.1.1" },
+      { "path": "docs/", "reason": "上游文档目录不改写", "until": "v1.1.1" }
+    ]
+  },
+  "rootEntries": {
+    "exempt": [
+      { "path": "src", "reason": "上游源码目录", "until": "v1.1.1" },
+      { "path": "api", "reason": "上游 API 定义目录", "until": "v1.1.1" },
+      { "path": "server", "reason": "上游服务端源码目录", "until": "v1.1.1" },
+      { "path": "www", "reason": "上游网站资产目录", "until": "v1.1.1" },
+      { "path": "conf", "reason": "上游配置文件目录", "until": "v1.1.1" },
+      { "path": "webrtc", "reason": "上游 WebRTC 源码目录", "until": "v1.1.1" },
+      { "path": "ext", "reason": "上游第三方依赖目录", "until": "v1.1.1" }
+    ]
+  },
+  "largeFiles": {
+    "allow": [
+      { "path": "www/", "reason": "上游网站静态资源", "until": "v1.1.1" }
+    ]
+  },
+  "credentials": {
+    "allow": [
+      { "path": "conf/config.ini", "reason": "上游默认配置文件中的示例密钥字面量；轮换另案处理，不改上游原文件", "until": "v1.1.1" }
+    ]
+  },
+  "changelog": {
+    "allowedGroups": ["新增", "修复", "变更", "移除", "文档"]
+  }
+}
