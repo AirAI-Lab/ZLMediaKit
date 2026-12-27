@@ -17,21 +17,20 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           repository: AirAI-Lab/robot_platform
-          ref: repo-gate/v2.0.0
-          ssh-key: ${{ secrets.GATE_DEPLOY_KEY }}
+          ref: repo-gate/v2.2.3
           path: gate
           persist-credentials: false
 
       - name: 读回门禁工具版本
         working-directory: gate
-        # 标签是可移动引用：检出提交必须等于登记的剥壳指向，不一致即失败
+        # 标签是可移动引用：检出的 tools/repo-gate 目录树哈希必须等于契约中枢手册 16 第 8.2 节登记值
         run: |
-          actual="$(git rev-parse HEAD)"
-          expected="a9af01b42e5e8a6dd49c58bc48f3eaf6841de8d2"
-          echo "门禁工具检出提交：$actual"
-          echo "登记的剥壳指向：$expected"
+          actual="$(git rev-parse HEAD:tools/repo-gate)"
+          expected="9e12d6610f697784d1d2df653b14f768d1e2eef2"
+          echo "门禁工具目录树哈希：$actual"
+          echo "登记值：$expected"
           if [ "$actual" != "$expected" ]; then
-            echo "::error::门禁工具检出提交与登记的剥壳指向不一致（标签 repo-gate/v2.0.0 可能被移动），请核对契约中枢的标签登记"
+            echo "::error::门禁工具目录树哈希与登记值不一致（标签 repo-gate/v2.2.3 可能被移动），请核对契约中枢的标签登记"
             exit 1
           fi
 
