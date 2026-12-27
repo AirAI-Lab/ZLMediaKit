@@ -17,10 +17,15 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           repository: AirAI-Lab/robot_platform
-          ref: a260d2f20d42e0340b894a0dd8018f8da7bda0d4
+          ref: repo-gate/v2.0.0
           ssh-key: ${{ secrets.GATE_DEPLOY_KEY }}
           path: gate
           persist-credentials: false
+
+      - name: 读回门禁工具版本
+        working-directory: gate
+        # 标签 repo-gate/v2.0.0 的剥壳指向为 a9af01b42e5e8a6dd49c58bc48f3eaf6841de8d2，运行日志须与此一致
+        run: git rev-parse HEAD
 
       - name: 检出被检仓库
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
