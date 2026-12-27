@@ -12,7 +12,7 @@
 |---|---|
 | 上游基线 | `5f11d3b3`（上游 master 锁定 commit） |
 | 发布分支 | `release/2026.06.14-5f11d3b` |
-| 本地定制 | **仅 `.github/workflows`（12 文件）**：禁用上游 11 个平台 CI 工作流 + 锁定 `docker.yml` 为唯一 GHCR 发布流 |
+| 本地定制 | **仅 `.github/workflows`（13 文件）**：禁用上游 11 个平台 CI 工作流 + `docker.yml` 为唯一 GHCR 发布流 + `repo-gate.yml` 仓库门禁（报告模式）；另有门禁配置 `repo-gate.config.json` 与说明文件（`NOTICE.md`、`RELEASE-NOTES.md`、`CHANGELOG.md`） |
 | 源码改动 | **无**（零业务代码变更） |
 | 许可证 | 上游 MIT（`LICENSE` 原样保留） |
 
@@ -21,7 +21,7 @@
 | 支持口径 | 随上述平台交付，不单独提供支持 |
 | 定制内容 | 基线标记之后的提交（逐条清单见 [NOTICE.md](NOTICE.md)） |
 
-> 上述徽章指向上游仓库，仅用于说明上游构建状态。本仓库已将上游 CI 工作流停用（文件后缀改为 `.disabled`），仅保留 `docker.yml` 作为 GHCR 发布流——上游徽章在本 fork 上不反映本仓实际运行状态。第三方组件声明见 [NOTICE.md](NOTICE.md)，上游 MIT 许可见 `LICENSE`。
+> 上述徽章指向上游仓库，仅用于说明上游构建状态。本仓库已将上游 CI 工作流停用（文件后缀改为 `.disabled`），启用的工作流只有 `docker.yml`（GHCR 发布流）与 `repo-gate.yml`（仓库门禁，报告模式）——上游徽章在本 fork 上不反映本仓实际运行状态。第三方组件声明见 [NOTICE.md](NOTICE.md)，上游 MIT 许可见 `LICENSE`。
 
 **升级纪律**：升级上游 = 切新基线分支（`release/<日期>-<新commit>`）并重走发布验收门（`robot_platform/docs/release/v1.0.0-release-plan.md` §1.1）；**禁止直接同步上游 master**。
 
