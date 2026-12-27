@@ -24,8 +24,16 @@ jobs:
 
       - name: 读回门禁工具版本
         working-directory: gate
-        # 标签 repo-gate/v2.0.0 的剥壳指向为 a9af01b42e5e8a6dd49c58bc48f3eaf6841de8d2，运行日志须与此一致
-        run: git rev-parse HEAD
+        # 标签是可移动引用：检出提交必须等于登记的剥壳指向，不一致即失败
+        run: |
+          actual="$(git rev-parse HEAD)"
+          expected="a9af01b42e5e8a6dd49c58bc48f3eaf6841de8d2"
+          echo "门禁工具检出提交：$actual"
+          echo "登记的剥壳指向：$expected"
+          if [ "$actual" != "$expected" ]; then
+            echo "::error::门禁工具检出提交与登记的剥壳指向不一致（标签 repo-gate/v2.0.0 可能被移动），请核对契约中枢的标签登记"
+            exit 1
+          fi
 
       - name: 检出被检仓库
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
