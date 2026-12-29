@@ -17,7 +17,7 @@
 | 许可证 | 上游 MIT（`LICENSE` 原样保留） |
 
 | 构建与交付 | 镜像经 `docker.yml`（唯一启用的发布工作流）发布到 GHCR（`ghcr.io/airai-lab/zlmediakit`）；随空间智能平台与机器狗载体平台部署交付，不单独发布安装包 |
-| 版本对齐 | 软件版本 1.1.0（随空地协同系统批次打标签，非上游版本号；详见 [CHANGELOG.md](CHANGELOG.md)） |
+| 版本对齐 | 软件版本 1.1.1（随空地协同系统批次打标签，非上游版本号；详见 [CHANGELOG.md](CHANGELOG.md)） |
 | 支持口径 | 随上述平台交付，不单独提供支持 |
 | 定制内容 | 基线标记之后的提交（逐条清单见 [NOTICE.md](NOTICE.md)） |
 
